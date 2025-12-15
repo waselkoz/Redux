@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+:root {
+  --primary: #6200ea;
+  --secondary: #03dac6;
+  --bg: #121212;
+  --card-bg: #1e1e1e;
+  --text: #ffffff;
+  --success: #00e676;
+  --danger: #ff1744;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.App {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 2rem;
+}
+
+/* Add Task Form */
+.add-task-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 2rem;
+  background: var(--card-bg);
+  padding: 10px;
+  border-radius: 50px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.add-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.add-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 30px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.add-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Filter Buttons */
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 2rem;
+}
+
+.filter-buttons button {
+  background: transparent;
+  border: 1px solid var(--secondary);
+  color: var(--secondary);
+  padding: 8px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.filter-buttons button.active,
+.filter-buttons button:hover {
+  background: var(--secondary);
+  color: black;
+}
+
+/* Task List */
+.list-task-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.task-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-bg);
+  padding: 15px 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s;
+  border-left: 5px solid var(--primary);
+}
+
+.task-card.done {
+  border-left-color: var(--success);
+  opacity: 0.8;
+}
+
+.task-desc {
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.task-card.done .task-desc {
+  text-decoration: line-through;
+  color: #888;
+}
+
+.edit-input {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: white;
+  padding: 5px;
+  border-radius: 5px;
+  font-size: 1.1rem;
+}
+
+.task-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.task-actions button {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.btn-toggle {
+  background: rgba(0, 230, 118, 0.2);
+  color: var(--success);
+}
+
+.btn-edit {
+  background: rgba(3, 218, 198, 0.2);
+  color: var(--secondary);
+}
+
+.btn-delete {
+  background: rgba(255, 23, 68, 0.2);
+  color: var(--danger);
+}
+
+.task-actions button:hover {
+  opacity: 0.8;
+}
